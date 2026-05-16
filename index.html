@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <title>AECODE · ¿Que tal la sesion 2?</title>
+  <meta name="description" content="Cuentanos que tal estuvo la Sesion 2 del Diplomado AECODE de Automatizacion y Agentes de IA.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  <style>
+    :root { color-scheme: dark; }
+    html, body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    body {
+      background:
+        radial-gradient(1200px 700px at 75% -10%, rgba(255,30,60,0.35), transparent 60%),
+        radial-gradient(900px 600px at 10% 110%, rgba(255,60,90,0.20), transparent 60%),
+        #0a0205;
+      color: #fff;
+      min-height: 100vh;
+    }
+    .neon-text { text-shadow: 0 0 12px rgba(255,40,80,0.65), 0 0 32px rgba(255,40,80,0.35); }
+    .neon-border {
+      box-shadow:
+        0 0 0 1px rgba(255,80,110,0.45),
+        0 0 24px rgba(255,40,80,0.35),
+        inset 0 0 18px rgba(255,40,80,0.15);
+    }
+    .neon-card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+      backdrop-filter: blur(8px);
+    }
+    .grad-btn {
+      background: linear-gradient(90deg, #ff1f4b 0%, #ff4d6d 50%, #ff1f4b 100%);
+      box-shadow: 0 8px 30px -8px rgba(255,30,80,0.7), 0 0 0 1px rgba(255,255,255,0.06) inset;
+    }
+    .grad-btn:hover { filter: brightness(1.08); }
+    .field {
+      background: rgba(255,255,255,0.95);
+      border: 1.5px solid rgba(255,255,255,0.30);
+      color: #0a0205;
+      transition: border-color .15s ease, box-shadow .15s ease;
+    }
+    .field::placeholder { color: rgba(10,2,5,0.45); }
+    .field:focus {
+      outline: none;
+      border-color: #ff1f4b;
+      box-shadow: 0 0 0 4px rgba(255,40,80,0.30);
+    }
+    .face-btn {
+      background: rgba(255,255,255,0.06);
+      border: 2px solid rgba(255,255,255,0.12);
+      transition: all .18s ease;
+      cursor: pointer;
+    }
+    .face-btn:hover { background: rgba(255,255,255,0.12); transform: translateY(-2px); }
+    .face-active {
+      background: #fff;
+      border-color: #ff1f4b;
+      box-shadow: 0 0 0 3px rgba(255,40,80,0.45), 0 8px 24px -6px rgba(255,30,80,0.6);
+      transform: translateY(-4px) scale(1.05);
+    }
+    .pulse-dot { animation: pulse 1.6s ease-in-out infinite; }
+    @keyframes pulse { 0%,100% { opacity: 1 } 50% { opacity: 0.35 } }
+    .bounce { animation: bounce 0.6s cubic-bezier(0.4, 0, 0.2, 1); }
+    @keyframes bounce { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-8px) scale(1.15); } }
+  </style>
+</head>
+<body x-data="feedback()" x-init="init()" class="antialiased">
+
+  <header class="max-w-2xl mx-auto px-5 pt-8 pb-4 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-xl grid place-items-center neon-border" style="background:#1a060a">
+        <span class="font-extrabold tracking-tight text-rose-400">A</span>
+      </div>
+      <div>
+        <div class="text-[11px] uppercase tracking-[0.18em] text-rose-300/80">AECODE</div>
+        <div class="text-sm font-semibold">Diplomado de Automatizacion y Agentes de IA</div>
+      </div>
+    </div>
+    <div class="hidden sm:flex items-center gap-2 text-xs text-rose-200/70">
+      <span class="w-2 h-2 rounded-full bg-rose-500 pulse-dot"></span>
+      Feedback en vivo
+    </div>
+  </header>
+
+  <section class="max-w-2xl mx-auto px-5 pt-2 pb-6">
+    <h1 class="text-3xl sm:text-4xl font-extrabold leading-tight neon-text">¿Que tal estuvo la sesion 2?</h1>
+    <p class="mt-3 text-rose-100/80">
+      Tu feedback nos ayuda a hacer mejor la sesion 3. Toma 30 segundos.
+    </p>
+  </section>
+
+  <main class="max-w-2xl mx-auto px-5 pb-24">
+    <form @submit.prevent="submit" class="neon-card neon-border rounded-2xl p-5 sm:p-7 space-y-7">
+
+      <!-- 1. Calificacion -->
+      <div class="space-y-4">
+        <div class="flex items-center gap-2">
+          <span class="text-rose-400 font-mono text-xs">01</span>
+          <h2 class="text-sm uppercase tracking-[0.18em] text-rose-200/80">Calificacion de la sesion</h2>
+        </div>
+        <div class="text-center">
+          <div class="text-7xl mb-2 transition-all" :class="data.rating ? 'bounce' : ''" x-text="data.rating ? faces[data.rating - 1].emoji : '🤔'">🤔</div>
+          <div class="text-base font-semibold text-rose-100" x-text="data.rating ? faces[data.rating - 1].label : 'Elige tu calificacion abajo'">Elige tu calificacion abajo</div>
+          <div class="text-xs text-white/40 mt-1" x-text="data.rating ? data.rating + ' / 10' : 'del 1 al 10'">del 1 al 10</div>
+        </div>
+        <div class="grid grid-cols-5 sm:grid-cols-10 gap-2">
+          <template x-for="(face, i) in faces" :key="i">
+            <button type="button" @click="data.rating = i + 1" :class="data.rating === (i + 1) ? 'face-btn face-active' : 'face-btn'" class="rounded-xl py-3 grid place-items-center">
+              <span class="text-2xl leading-none" x-text="face.emoji"></span>
+              <span class="text-[10px] font-mono mt-1" :class="data.rating === (i + 1) ? 'text-rose-600 font-bold' : 'text-white/50'" x-text="i + 1"></span>
+            </button>
+          </template>
+        </div>
+      </div>
+
+      <!-- 2. Tu prompt favorito de hoy -->
+      <div class="space-y-4">
+        <div class="flex items-center gap-2">
+          <span class="text-rose-400 font-mono text-xs">02</span>
+          <h2 class="text-sm uppercase tracking-[0.18em] text-rose-200/80">Tu asistente personal</h2>
+        </div>
+        <label class="block">
+          <span class="text-sm text-rose-100/85">Pegame aqui las 5 piezas R-T-F-C-E del asistente que armaste hoy (Rol, Tarea, Formato, Contexto, Ejemplo). Si lo publicaste en ChatGPT o Claude, pega el link al final.</span>
+          <textarea x-model="data.asistente_rtfce" maxlength="800" rows="6" placeholder="ROL: ...&#10;TAREA: ...&#10;FORMATO: ...&#10;CONTEXTO: ...&#10;EJEMPLO: ...&#10;Link: https://..." class="field mt-2 w-full rounded-lg px-3 py-3 text-sm leading-relaxed"></textarea>
+          <div class="text-[11px] text-white/45 mt-1 text-right" x-text="(data.asistente_rtfce?.length || 0) + ' / 800'">0 / 800</div>
+        </label>
+      </div>
+
+      <!-- 3. Duda para sesion 3 -->
+      <div class="space-y-4">
+        <div class="flex items-center gap-2">
+          <span class="text-rose-400 font-mono text-xs">03</span>
+          <h2 class="text-sm uppercase tracking-[0.18em] text-rose-200/80">Tu duda para la sesion 3</h2>
+        </div>
+        <label class="block">
+          <span class="text-sm text-rose-100/85">¿Que duda sobre prompts o asistentes quedo dando vueltas? La atacamos al inicio del proximo sabado. Si no tienes, escribe "ninguna".</span>
+          <textarea x-model="data.duda" maxlength="300" rows="3" placeholder="Ej: ¿Como hago que el asistente no alucine cuando le falta info?" class="field mt-2 w-full rounded-lg px-3 py-3 text-sm leading-relaxed"></textarea>
+          <div class="text-[11px] text-white/45 mt-1 text-right" x-text="(data.duda?.length || 0) + ' / 300'">0 / 300</div>
+        </label>
+      </div>
+
+      <!-- 4. Datos -->
+      <div class="space-y-3">
+        <div class="flex items-center gap-2">
+          <span class="text-rose-400 font-mono text-xs">04</span>
+          <h2 class="text-sm uppercase tracking-[0.18em] text-rose-200/80">Datos</h2>
+        </div>
+        <div class="grid sm:grid-cols-2 gap-4">
+          <label class="block">
+            <span class="text-sm text-rose-100/85">Nombre *</span>
+            <input x-model="data.nombre" required type="text" placeholder="Tu nombre" class="field mt-1 w-full rounded-lg px-3 py-2.5">
+          </label>
+          <label class="block">
+            <span class="text-sm text-rose-100/85">Correo *</span>
+            <input x-model="data.correo" required type="email" placeholder="tucorreo@dominio.com" class="field mt-1 w-full rounded-lg px-3 py-2.5">
+          </label>
+        </div>
+        <p class="text-[11px] text-white/45">
+          Atacamos tu duda al inicio de la sesion 3 y te respondemos al correo si necesita seguimiento.
+        </p>
+      </div>
+
+      <!-- Submit -->
+      <div class="pt-2">
+        <button type="submit" :disabled="sending || !data.rating" class="grad-btn w-full rounded-xl py-3.5 font-semibold tracking-wide disabled:opacity-40 disabled:cursor-not-allowed">
+          <span x-show="!sending">Enviar feedback →</span>
+          <span x-show="sending" class="inline-flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-white pulse-dot"></span>
+            Enviando…
+          </span>
+        </button>
+        <p x-show="!data.rating" class="text-[11px] text-rose-300/70 mt-2 text-center">
+          Elige una calificacion primero
+        </p>
+        <p x-show="error" x-text="error" class="mt-3 text-sm text-rose-300 text-center"></p>
+      </div>
+    </form>
+
+    <footer class="text-center text-xs text-white/40 mt-8">
+      AECODE · Sesion 2 · UC2 Prompt Engineering · Diplomado de Automatizacion de Procesos y Creacion de Agentes de IA
+    </footer>
+  </main>
+
+  <script>
+    function feedback() {
+      return {
+        WEBHOOK_URL: 'https://aecode.app.n8n.cloud/webhook/feedback-curso-n8n-s02',
+        sending: false,
+        error: '',
+        faces: [
+          { emoji: '😡', label: 'Pesimo' },
+          { emoji: '😞', label: 'Muy malo' },
+          { emoji: '😕', label: 'Malo' },
+          { emoji: '😐', label: 'Regular' },
+          { emoji: '🙂', label: 'Aceptable' },
+          { emoji: '😊', label: 'Bueno' },
+          { emoji: '😃', label: 'Muy bueno' },
+          { emoji: '😄', label: 'Excelente' },
+          { emoji: '🤩', label: 'Increible' },
+          { emoji: '🚀', label: 'Brutal — los recomendaria a todos' }
+        ],
+        data: {
+          rating: null,
+          asistente_rtfce: '',
+          duda: '',
+          nombre: '',
+          correo: ''
+        },
+        init() {
+          try {
+            const draft = localStorage.getItem('aecode-feedback-s02-draft');
+            if (draft) Object.assign(this.data, JSON.parse(draft));
+          } catch (e) {}
+          this.$watch('data', (v) => {
+            try { localStorage.setItem('aecode-feedback-s02-draft', JSON.stringify(v)); } catch (e) {}
+          }, { deep: true });
+        },
+        async submit() {
+          if (!this.data.rating) { this.error = 'Por favor elige una calificacion.'; return; }
+          if (!this.data.nombre?.trim() || !this.data.correo?.trim()) {
+            this.error = 'Por favor completa nombre y correo.'; return;
+          }
+          this.error = '';
+          this.sending = true;
+          try {
+            const payload = {
+              ...this.data,
+              sesion: 2,
+              uc: 'UC2',
+              curso: 'n8n + IA · AECODE Mayo 2026',
+              rating_label: this.faces[this.data.rating - 1].label,
+              enviado_en: new Date().toISOString(),
+              fecha_lima: new Date().toLocaleString('es-PE', { timeZone: 'America/Lima', hour12: true })
+            };
+            const res = await fetch(this.WEBHOOK_URL, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(payload)
+            });
+            if (!res.ok) throw new Error('El servidor respondio ' + res.status);
+            localStorage.removeItem('aecode-feedback-s02-draft');
+            window.location.href = './gracias.html?r=' + this.data.rating;
+          } catch (e) {
+            this.error = 'No pudimos enviar tu feedback. Revisa tu conexion y vuelve a intentar. (' + e.message + ')';
+            this.sending = false;
+          }
+        }
+      };
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>¡Gracias! · AECODE Sesion 2</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root { color-scheme: dark; }
+    html, body { font-family: 'Inter', system-ui, sans-serif; }
+    body {
+      background:
+        radial-gradient(1200px 700px at 75% -10%, rgba(255,30,60,0.35), transparent 60%),
+        radial-gradient(900px 600px at 10% 110%, rgba(255,60,90,0.20), transparent 60%),
+        #0a0205;
+      color: #fff; min-height: 100vh;
+    }
+    .neon-text { text-shadow: 0 0 12px rgba(255,40,80,0.65), 0 0 32px rgba(255,40,80,0.35); }
+    .neon-border {
+      box-shadow:
+        0 0 0 1px rgba(255,80,110,0.45),
+        0 0 24px rgba(255,40,80,0.35),
+        inset 0 0 18px rgba(255,40,80,0.15);
+    }
+    .neon-card { background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01)); backdrop-filter: blur(8px); }
+    .bounce-in { animation: bounce-in 0.7s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    @keyframes bounce-in { 0% { transform: scale(0); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+  </style>
+</head>
+<body class="antialiased">
+
+  <header class="max-w-2xl mx-auto px-5 pt-8 pb-4 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-xl grid place-items-center neon-border" style="background:#1a060a">
+        <span class="font-extrabold tracking-tight text-rose-400">A</span>
+      </div>
+      <div>
+        <div class="text-[11px] uppercase tracking-[0.18em] text-rose-300/80">AECODE</div>
+        <div class="text-sm font-semibold">Diplomado de Automatizacion y Agentes de IA</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-2xl mx-auto px-5 pt-12 pb-24">
+    <div class="text-center">
+      <div id="emojiBox" class="text-8xl mb-6 bounce-in">🚀</div>
+      <h1 class="text-4xl sm:text-5xl font-extrabold leading-tight neon-text mb-4">¡Gracias!</h1>
+      <p class="text-rose-100/80 text-lg max-w-md mx-auto" id="msg">
+        Recibimos tu feedback de la sesion 2. Lo leemos esta semana y atacamos tu duda al inicio del proximo sabado.
+      </p>
+    </div>
+
+    <div class="neon-card neon-border rounded-2xl p-6 sm:p-8 mt-10 text-center">
+      <div class="text-[11px] uppercase tracking-[0.18em] text-rose-300/80 mb-2">Proxima sesion</div>
+      <div class="font-extrabold text-2xl mb-2">UC3 · Automatizacion de Procesos con Make</div>
+      <div class="text-rose-100/85">Sabado 23 de mayo · 4:00 a 7:00 pm</div>
+    </div>
+
+    <footer class="text-center text-xs text-white/40 mt-12">
+      AECODE · Sesion 2 · coordinador@aecode.ai
+    </footer>
+  </main>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const r = parseInt(params.get('r')) || 10;
+    const emojis = ['😡','😞','😕','😐','🙂','😊','😃','😄','🤩','🚀'];
+    const labels = ['Pesimo','Muy malo','Malo','Regular','Aceptable','Bueno','Muy bueno','Excelente','Increible','Brutal'];
+    const e = emojis[Math.max(0, Math.min(9, r-1))];
+    const lb = labels[Math.max(0, Math.min(9, r-1))];
+    document.getElementById('emojiBox').textContent = e;
+    document.getElementById('msg').textContent =
+      'Calificaste la sesion 2 con ' + r + '/10 (' + lb + '). Atacamos tu duda al inicio de la sesion 3.';
+  </script>
+</body>
+</html>
